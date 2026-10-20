@@ -30,8 +30,10 @@ export function EnquiryForm(props: Props) {
 
 const empty: ContactValues = { name: "", phone: "", email: "", organisation: "", state: "", district: "", message: "", consent: false, fields: {} };
 
+const fieldDefaults: Partial<Record<EnquiryType, Record<string, string>>> = { quote: { requestKind: "quotation" }, technical: { documents: "none" } };
+
 function prefillFields(config: EnquiryConfig, sources: Record<string, string | null | undefined>) {
-  const out: Record<string, string> = {};
+  const out: Record<string, string> = { ...(fieldDefaults[config.type] ?? {}) };
   for (const f of config.fields) {
     const v = sources[f.name];
     if (!v) continue;

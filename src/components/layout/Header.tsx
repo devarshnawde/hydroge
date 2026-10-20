@@ -232,6 +232,13 @@ export function Header() {
               Videos & demonstrations
             </Link>
           </div>
+          <div className="mt-6 flex flex-col gap-4 border-t border-gel-200 pt-6">
+            <LanguageToggle />
+            <div className="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-basalt-700" translate="no">
+              <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="flex items-center gap-1.5"><Phone aria-hidden className="size-4" />{site.contact.phone}</a>
+              <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5"><MessageCircle aria-hidden className="size-4" />WhatsApp</a>
+            </div>
+          </div>
         </nav>
       </div>
 
