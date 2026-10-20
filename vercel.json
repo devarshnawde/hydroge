@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/aboutsarovar", "destination": "/about/", "permanent": true }]
+}

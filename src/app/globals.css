@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/literata/opsz.css";
+
+/*
+  Sarovar Hydrogel design tokens
+  gel    – mineral white of swollen, clear hydrogel (page background)
+  basalt – Nashik black-cotton soil (ink, dark surfaces)
+  drip   – Sarovar logo blue (actions, links)
+  vine   – vineyard leaf green (agriculture)
+  granule– dry granule ochre (indicative / caution notes only)
+*/
+@theme {
+  --color-gel-50: #f8faf9;
+  --color-gel-100: #f1f4f2;
+  --color-gel-200: #e2e8e4;
+  --color-gel-300: #c9d3cd;
+
+  --color-basalt-400: #8a8079;
+  --color-basalt-500: #6b615a;
+  --color-basalt-600: #51473f;
+  --color-basalt-700: #3b322c;
+  --color-basalt-800: #2a221d;
+  --color-basalt-900: #1c1714;
+
+  --color-drip-50: #eef0f8;
+  --color-drip-100: #dbe0f1;
+  --color-drip-300: #9ca7d6;
+  --color-drip-500: #5466b8;
+  --color-drip-600: #3f509e;
+  --color-drip-700: #334284;
+  --color-drip-800: #28346a;
+
+  --color-vine-50: #eef4e7;
+  --color-vine-100: #dbe8cc;
+  --color-vine-600: #4e7a2a;
+  --color-vine-700: #3d6120;
+
+  --color-granule-50: #fbf3e2;
+  --color-granule-100: #f5e3bd;
+  --color-granule-500: #b9832a;
+  --color-granule-700: #7d5614;
+
+  --color-alert-50: #fbecea;
+  --color-alert-600: #b42318;
+
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Literata Variable", ui-serif, Georgia, serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-gel-100);
+    color: var(--color-basalt-800);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-stretch: 88%;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    text-wrap: balance;
+    color: var(--color-basalt-900);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-drip-500);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  ::selection {
+    background: var(--color-drip-100);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Long-form reading text (Knowledge Centre, product overviews) */
+  .prose-sh {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.72;
+    color: var(--color-basalt-700);
+    max-width: 68ch;
+  }
+  .prose-sh p + p {
+    margin-top: 1em;
+  }
+  .prose-sh h2 {
+    font-size: 1.6rem;
+    margin-top: 2.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-sh h3 {
+    font-size: 1.2rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-sh ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-block: 0.75rem;
+  }
+  .prose-sh li + li {
+    margin-top: 0.35rem;
+  }
+  .prose-sh strong {
+    color: var(--color-basalt-900);
+    font-weight: 650;
+  }
+  .prose-sh a {
+    color: var(--color-drip-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .link {
+    color: var(--color-drip-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    color: var(--color-drip-800);
+    text-decoration-thickness: 2px;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    color: var(--color-basalt-800);
+  }
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    border: 1px solid var(--color-gel-300);
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.8rem;
+    font-size: 1rem;
+    color: var(--color-basalt-900);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field:hover {
+    border-color: var(--color-basalt-400);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-drip-600);
+    box-shadow: 0 0 0 3px var(--color-drip-100);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-alert-600);
+    box-shadow: 0 0 0 3px var(--color-alert-50);
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%233b322c' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.25rem;
+  }
+  textarea.field {
+    min-height: 8rem;
+    resize: vertical;
+  }
+  .field-hint {
+    font-size: 0.875rem;
+    color: var(--color-basalt-500);
+    margin-top: 0.3rem;
+  }
+  .field-error {
+    font-size: 0.875rem;
+    color: var(--color-alert-600);
+    margin-top: 0.3rem;
+    font-weight: 500;
+  }
+}
+
+/* Single orchestrated moment: granules swell in the hero soil band */
+@keyframes swell {
+  from {
+    transform: scale(0.35);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.gel-swell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: swell 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Google Website Translate chrome — keep the page layout intact */
+.goog-te-banner-frame,
+.skiptranslate > iframe,
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}

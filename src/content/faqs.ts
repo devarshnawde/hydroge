@@ -1,0 +1,12 @@
+export const faqs: { q: string; a: string; topic: "Farming" | "Product" | "Buying" }[] = [
+  { topic: "Farming", q: "How long does agricultural hydrogel last in soil?", a: "Potassium polyacrylate typically keeps working over several crop seasons. Its life is shortened by sunlight exposure, salts in water and soil microbial activity. Starch-based grades break down faster by design." },
+  { topic: "Farming", q: "Can I apply hydrogel to a standing crop?", a: "Yes, if you can place it in the root zone without damaging roots — for example in holes under drippers or at a tree's canopy edge. Surface broadcasting on a standing crop is not effective." },
+  { topic: "Farming", q: "Does hydrogel replace irrigation?", a: "No. It stores part of the water you apply and gives it back between waterings. It can stretch irrigation intervals, but it cannot create water." },
+  { topic: "Farming", q: "Can I mix hydrogel with fertiliser or manure?", a: "Yes. Mixing with basal fertiliser, compost or sand is the easiest way to spread small quantities evenly. Apply and irrigate soon after mixing." },
+  { topic: "Farming", q: "Is it safe for soil?", a: "Potassium polyacrylate does not add sodium to soil, which is why it is used for agriculture. Ask for the SDS for handling and environmental information on your grade." },
+  { topic: "Product", q: "Why does hydrogel absorb less in my borewell water?", a: "Dissolved salts and hardness reduce absorption for every SAP. Share a water test with our technical team so the grade and rate can be adjusted." },
+  { topic: "Product", q: "What is the difference between your products?", a: "They differ by chemistry (potassium, sodium or starch-based), form and grade. The comparison guide lays them side by side, and the selection guide recommends one in a few questions." },
+  { topic: "Buying", q: "How do I get a Technical Data Sheet or SDS?", a: "Request it from the document library. Documents are shared for the specific grade you are evaluating, and a Certificate of Analysis accompanies every batch." },
+  { topic: "Buying", q: "Can I get a sample before ordering?", a: "Yes. Use the sample request form with your application, the quantity you need for testing, and your delivery location." },
+  { topic: "Buying", q: "Do you supply dealers and distributors?", a: "Yes. Apply through the Partners section; the team reviews applications by region and business type." },
+];
