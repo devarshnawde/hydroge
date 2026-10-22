@@ -1,6 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: template → 1.0.0 (initial ratification)
+- Version change: 1.0.0 → 1.1.0 (2026-10-21): Technical Constraints amended — static export
+  replaced by server runtime for the blog CMS; added RLS-first authorisation rule.
+- Previous: template → 1.0.0 (initial ratification)
 - Principles added: I. Evidence Before Claims; II. Every Control Works; III. Honest Integrations;
   IV. Audience-First Journeys; V. Discoverable & Accessible by Default; VI. Content as Data
 - Sections added: Technical Constraints; Quality Gates
@@ -56,7 +58,11 @@ content modules so the client's team can correct facts without touching layout c
 
 ## Technical Constraints
 
-- Next.js (App Router) with `output: "export"` — static hosting, no server runtime required.
+- Next.js (App Router) on a server runtime (Vercel). Marketing pages stay statically pre-rendered;
+  server features (middleware, server actions, ISR) are used only where content changes at runtime
+  (blog CMS, admin).
+- Authorisation is enforced in Postgres RLS and storage policies, never only in the UI.
+  Privileged credentials (service-role keys, DB passwords) are never shipped to the client.
 - TypeScript strict mode; Tailwind CSS v4 design tokens; lucide icon set only (no emoji as icons).
 - Minimal dependencies; each new package needs a stated reason in plan.md.
 
@@ -72,4 +78,4 @@ This constitution overrides convenience. Amendments require an entry in the Sync
 a semantic version bump (MAJOR for removed/redefined principles, MINOR for added principles,
 PATCH for wording), and a check that existing specs still comply.
 
-**Version**: 1.0.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-10-20
+**Version**: 1.1.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-10-21

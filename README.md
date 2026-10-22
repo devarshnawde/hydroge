@@ -13,7 +13,8 @@ contracts, tasks) and `.specify/memory/constitution.md`.
 npm install
 npm run dev       # http://localhost:3000
 npm run check     # typecheck + lint + unit tests + static build → out/
-npm start         # serve out/ on http://localhost:3000
+npm start         # run the production build on http://localhost:3000
+npm run test:db   # RLS/storage policy tests against a throwaway local Postgres
 ```
 
 Requires Node 20+ (tested on Node 22).
@@ -24,6 +25,19 @@ Requires Node 20+ (tested on Node 22).
 |---|---|
 | `NEXT_PUBLIC_ENQUIRY_ENDPOINT` | URL that receives enquiry JSON (`contracts/enquiry.md`). **Unset = preview mode:** forms validate and show the exact enquiry text, but nothing is sent and the UI says so. |
 | `NEXT_PUBLIC_SITE_URL` | Public origin for canonical URLs, `sitemap.xml`, `robots.txt`. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (blog). |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key — public by design; access is enforced by RLS. |
+
+## Blog CMS
+
+- Public: `/blog/` (category filter, pagination) and `/blog/<slug>/` (SEO metadata, JSON-LD, sitemap).
+- Editors: `/admin/` — sign in, write in the rich-text editor, upload images, save drafts,
+  publish/unpublish/delete, manage categories and SEO fields. Changes appear on the site within
+  seconds (on-demand revalidation; 5-minute ISR safety net) — no redeploy needed.
+- Data, auth and images live in Supabase. One-time setup: **[supabase/SETUP.md](supabase/SETUP.md)**.
+- Security: Postgres RLS + storage policies are the source of truth (tested in `tests/db/`);
+  server actions check admin membership too; HTML is sanitised on save and on render; images are
+  limited to the project bucket. No service-role key is used.
 
 ## Editing content
 
@@ -40,11 +54,10 @@ Legal pages are drafts for counsel review.
 
 ## Deploy
 
-`out/` is plain static files — host on any CDN (Netlify, Vercel static, S3 + CloudFront, Nginx).
-`/aboutsarovar/` redirects to `/about/` with a meta refresh; add a server 301 if your host supports it.
+Deploy on Vercel (Next.js server runtime — required by the blog CMS). `/aboutsarovar` 301-redirects to `/about/` via `next.config.ts`.
 
 ### One-command deploys
 
 - **Vercel**: import the repo (framework auto-detected as Next.js) or run `npx vercel --prod`.
-- **Netlify**: import the repo — `netlify.toml` sets `npm run build` and publishes `out/`.
+- **Netlify**: import the repo — the Next.js runtime is detected automatically.
 - Set `NEXT_PUBLIC_SITE_URL` to the live domain in the host's environment settings.

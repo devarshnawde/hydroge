@@ -39,6 +39,7 @@ export const knowledgeLinks: NavLink[] = [
   { label: "Technical FAQs", href: "/knowledge-centre/faqs/" },
   { label: "Research papers & downloads", href: "/knowledge-centre/research-papers/" },
   { label: "Selection guide & calculator", href: "/knowledge-centre/selection-guide/" },
+  { label: "Blog & news", href: "/blog/" },
 ];
 
 export const partnerLinks: NavLink[] = [

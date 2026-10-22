@@ -16,6 +16,7 @@ const cols = [
       { label: "Research & field evidence", href: "/research/" },
       { label: "Videos & demonstrations", href: "/videos/" },
       { label: "Glossary", href: "/knowledge-centre/glossary/" },
+      { label: "Blog", href: "/blog/" },
     ],
   },
   { heading: "Partners", links: partnerLinks.slice(0, 4) },

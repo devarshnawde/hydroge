@@ -41,6 +41,7 @@ export function buildIndex(): SearchEntry[] {
     { title: "Product comparison guide", href: "/products/compare-sap/", kind: "Tool", text: "compare sodium potassium starch side by side" },
     { title: "Find an authorised dealer", href: "/partners/find-a-dealer/", kind: "Tool", text: "dealer near me state district buy" },
     { title: "Glossary", href: "/knowledge-centre/glossary/", kind: "Page", text: "terms definitions CRC AUL crosslinking" },
+    { title: "Blog", href: "/blog/", kind: "Page", text: "blog news articles updates" },
     { title: "Technical FAQs", href: "/knowledge-centre/faqs/", kind: "Page", text: "questions answers" },
     { title: "Research papers & downloads", href: "/knowledge-centre/research-papers/", kind: "Page", text: "references publications" },
     { title: "Research, testing & field evidence", href: "/research/", kind: "Page", text: "field trials lab testing case studies absorption results" },

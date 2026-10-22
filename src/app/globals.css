@@ -264,3 +264,18 @@ body {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* Blog article content (rich text) */
+@layer components {
+  .prose-sh h4 { font-size: 1.05rem; margin-top: 1.4rem; margin-bottom: 0.4rem; }
+  .prose-sh ol { list-style: decimal; padding-left: 1.4rem; margin-block: 0.75rem; }
+  .prose-sh blockquote { border-left: 3px solid var(--color-drip-600); padding-left: 1rem; margin-block: 1.2rem; color: var(--color-basalt-600); font-style: italic; }
+  .prose-sh img { max-width: 100%; height: auto; border-radius: var(--radius-md); margin-block: 1.4rem; }
+  .prose-sh hr { border: 0; border-top: 1px solid var(--color-gel-300); margin-block: 2rem; }
+  .prose-sh code { font-size: 0.92em; background: var(--color-gel-200); border-radius: 4px; padding: 0.1em 0.35em; }
+  .prose-sh pre { background: var(--color-basalt-800); color: var(--color-gel-100); border-radius: var(--radius-md); padding: 1rem; overflow-x: auto; }
+  .prose-sh pre code { background: none; padding: 0; color: inherit; }
+  .prose-sh h2:first-child, .prose-sh p:first-child { margin-top: 0; }
+  .ProseMirror:focus { outline: none; }
+  .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--color-basalt-400); float: left; height: 0; pointer-events: none; }
+}

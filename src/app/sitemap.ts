@@ -6,10 +6,11 @@ import { crops } from "@/content/crops";
 import { articles } from "@/content/articles";
 import { aboutPages } from "@/content/about";
 import { legalPages } from "@/content/legal";
+import { listPublishedSlugs } from "@/lib/blog/queries";
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     "/", "/about/", ...aboutPages.map((p) => `/about/${p.slug}/`),
     "/products/", ...products.map((p) => `/products/${p.slug}/`),
@@ -18,8 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/applications/", ...sectors.map((s) => `/applications/${s.slug}/`), ...crops.map((c) => `/applications/agriculture/${c.slug}/`),
     "/knowledge-centre/", ...articles.map((a) => `/knowledge-centre/${a.slug}/`),
     "/knowledge-centre/glossary/", "/knowledge-centre/faqs/", "/knowledge-centre/research-papers/", "/knowledge-centre/selection-guide/",
-    "/research/", "/videos/", "/partners/", "/partners/find-a-dealer/", "/partners/apply/", "/contact/",
+    "/research/", "/videos/", "/blog/", "/partners/", "/partners/find-a-dealer/", "/partners/apply/", "/contact/",
     ...legalPages.map((l) => `/legal/${l.slug}/`),
   ];
-  return paths.map((p) => ({ url: new URL(p, site.url).toString(), changeFrequency: "monthly", priority: p === "/" ? 1 : 0.7 }));
+  const posts = await listPublishedSlugs();
+  return [
+    ...paths.map((p) => ({ url: new URL(p, site.url).toString(), changeFrequency: "monthly" as const, priority: p === "/" ? 1 : 0.7 })),
+    ...posts.map((p) => ({ url: new URL(`/blog/${p.slug}/`, site.url).toString(), lastModified: p.updated_at, changeFrequency: "monthly" as const, priority: 0.6 })),
+  ];
 }

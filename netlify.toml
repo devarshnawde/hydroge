@@ -1,11 +1,6 @@
+# Netlify (optional alternative to Vercel): the Next.js runtime is detected automatically.
 [build]
   command = "npm run build"
-  publish = "out"
 
 [build.environment]
   NODE_VERSION = "22"
-
-[[redirects]]
-  from = "/aboutsarovar/"
-  to = "/about/"
-  status = 301
