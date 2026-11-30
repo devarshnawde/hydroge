@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ChevronRight, Info, Hourglass } from "lucide-react";
+import { site } from "@/content/site";
 
 export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
@@ -89,8 +90,19 @@ export interface Crumb {
 }
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ label: "Home", href: "/" }, ...items].map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: new URL(c.href, site.url).toString() } : {}),
+    })),
+  };
   return (
     <nav aria-label="Breadcrumb" className="text-[0.92rem] text-basalt-500">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <Link href="/" className="hover:text-basalt-900 hover:underline">Home</Link>

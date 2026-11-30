@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/layout/CtaBand";
 import { getProduct, products, SPEC_NOTE } from "@/content/products";
 import { sectors } from "@/content/applications";
 import { pageMeta } from "@/lib/seo";
+import { site } from "@/content/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -26,8 +27,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const productSectors = sectors.filter((s) => p.sectors.includes(s.slug));
   const enquiryHref = p.enquiryType === "bulk-oem" ? `/products/bulk-oem-enquiry/?product=${p.slug}` : `/contact/?type=${p.enquiryType}&product=${p.slug}`;
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    description: p.summary,
+    category: "Super absorbent polymer",
+    url: new URL(`/products/${p.slug}/`, site.url).toString(),
+    image: new URL("/og-default.png", site.url).toString(),
+    brand: { "@type": "Brand", name: site.brand },
+    manufacturer: { "@type": "Organization", name: site.legalName },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <PageHero
         crumbs={[{ label: "Products", href: "/products/" }, { label: p.name }]}
         title={p.name}

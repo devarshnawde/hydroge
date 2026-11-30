@@ -8,6 +8,13 @@ import { crops } from "@/content/crops";
 import { articles } from "@/content/articles";
 import { docTypes } from "@/content/media";
 import { site } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
+
+const homeTitle = "Agricultural Hydrogel & Super Absorbent Polymer Manufacturer in India | Sarovar Hydrogel, Nashik";
+export const metadata = {
+  ...pageMeta(homeTitle, site.description, "/"),
+  title: { absolute: homeTitle },
+};
 
 const audiences = [
   {
